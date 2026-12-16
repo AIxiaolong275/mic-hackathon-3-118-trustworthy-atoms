@@ -1,0 +1,103 @@
+{
+  "metadata": {
+    "dataset": {
+      "dataset": "ParticleLocSeg",
+      "kind": "experimental",
+      "source": "https://doi.org/10.5281/zenodo.10887716",
+      "license": "CC-BY-4.0",
+      "coordinate_order": "xy = column,row",
+      "coordinate_unit": "pixel",
+      "source_md5": "56bed6de4121b6af80567d7b856a6c83",
+      "experimental_labels": "approximate references",
+      "split_note": "All experimental images test-only. Synthetic variants share base-scene split. Original synthetic test set partitioned into development validation and test; not an official source split.",
+      "n_images": 10
+    },
+    "split": "test",
+    "matching_tolerance_px": 2.0,
+    "prediction_file": "predictions_experimental_tuned.csv"
+  },
+  "methods": {
+    "participant": {
+      "all_images": {
+        "n_images": 10,
+        "tp": 687,
+        "fp": 57,
+        "fn": 15,
+        "precision": 0.9233870967741935,
+        "recall": 0.9786324786324786,
+        "f1": 0.950207468879668,
+        "mean_error_px": 0.2604035548841872
+      },
+      "selective": [
+        {
+          "requested_coverage": 0.25,
+          "coverage": 0.3,
+          "accepted_images": 3,
+          "total_images": 10,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 0.3,
+          "minimum_f1": 0.8,
+          "n_images": 3,
+          "tp": 202,
+          "fp": 13,
+          "fn": 7,
+          "precision": 0.9395348837209302,
+          "recall": 0.9665071770334929,
+          "f1": 0.9528301886792453,
+          "mean_error_px": 0.2418469239447604
+        },
+        {
+          "requested_coverage": 0.5,
+          "coverage": 0.5,
+          "accepted_images": 5,
+          "total_images": 10,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 0.5,
+          "minimum_f1": 0.8,
+          "n_images": 5,
+          "tp": 334,
+          "fp": 21,
+          "fn": 10,
+          "precision": 0.9408450704225352,
+          "recall": 0.9709302325581395,
+          "f1": 0.9556509298998569,
+          "mean_error_px": 0.2743211652596514
+        },
+        {
+          "requested_coverage": 0.75,
+          "coverage": 0.8,
+          "accepted_images": 8,
+          "total_images": 10,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 0.8,
+          "minimum_f1": 0.8,
+          "n_images": 8,
+          "tp": 556,
+          "fp": 38,
+          "fn": 14,
+          "precision": 0.936026936026936,
+          "recall": 0.9754385964912281,
+          "f1": 0.9553264604810997,
+          "mean_error_px": 0.2653649665363267
+        },
+        {
+          "requested_coverage": 1.0,
+          "coverage": 1.0,
+          "accepted_images": 10,
+          "total_images": 10,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 1.0,
+          "minimum_f1": 0.8,
+          "n_images": 10,
+          "tp": 687,
+          "fp": 57,
+          "fn": 15,
+          "precision": 0.9233870967741935,
+          "recall": 0.9786324786324786,
+          "f1": 0.950207468879668,
+          "mean_error_px": 0.2604035548841872
+        }
+      ]
+    }
+  }
+}

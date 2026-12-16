@@ -1,0 +1,30 @@
+{
+  "record": "https://zenodo.org/records/10887716",
+  "doi": "10.5281/zenodo.10887716",
+  "creator": "Henrik Eliasson",
+  "license": "CC-BY-4.0",
+  "metadata_checked": "2026-11-25",
+  "files": [
+    {
+      "kind": "experimental",
+      "file": "experimental_test_set.pkl",
+      "bytes": 1329340,
+      "md5": "56bed6de4121b6af80567d7b856a6c83",
+      "url": "https://zenodo.org/api/records/10887716/files/experimental_test_set.pkl/content"
+    },
+    {
+      "kind": "ladder",
+      "file": "simulated_SSIM_test_set.pkl",
+      "bytes": 1052906581,
+      "md5": "5ead6d36c9a12de27d9cc72bd96057a6",
+      "url": "https://zenodo.org/api/records/10887716/files/simulated_SSIM_test_set.pkl/content"
+    },
+    {
+      "kind": "training",
+      "file": "dataset.pkl",
+      "bytes": 5981153392,
+      "md5": "475a89a994b175cf422228c4970fd1f2",
+      "url": "https://zenodo.org/api/records/10887716/files/dataset.pkl/content"
+    }
+  ]
+}
