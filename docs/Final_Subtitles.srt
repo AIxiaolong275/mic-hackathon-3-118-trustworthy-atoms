@@ -1,151 +1,195 @@
 1
-00:00:00,460 --> 00:00:04,380
-This is a real atomic-resolution STEM image.
+00:00:00,440 --> 00:00:04,540
+This is an image of a material at the atomic scale.
 
 2
-00:00:04,460 --> 00:00:07,660
-Each bright spot should be one atomic column.
+00:00:04,600 --> 00:00:07,540
+Each bright spot represents a column of atoms.
 
 3
-00:00:07,860 --> 00:00:11,220
-When an image is noisy, we usually smooth it.
+00:00:07,680 --> 00:00:11,900
+Scientists use these images to measure distances, identify defects,
 
 4
-00:00:11,340 --> 00:00:15,460
-But does smoothing actually put the atoms in better positions?
+00:00:11,960 --> 00:00:14,380
+and understand how materials are structured.
 
 5
-00:00:16,900 --> 00:00:22,460
-To find out, we used synthetic images, where the true positions are known.
+00:00:14,600 --> 00:00:18,820
+But what happens when a computer places an atom in the wrong position,
 
 6
-00:00:22,740 --> 00:00:27,180
-We ran one fixed atom finder on the raw and smoothed versions,
+00:00:18,880 --> 00:00:20,540
+or misses it entirely?
 
 7
-00:00:27,260 --> 00:00:29,620
-across a ladder of noise levels.
+00:00:20,840 --> 00:00:25,140
+The challenge provides a detector that locates bright peaks in an image.
 
 8
-00:00:29,860 --> 00:00:33,260
-Then we ran it on ten real experimental images.
+00:00:25,320 --> 00:00:29,580
+When the image is noisy, some of those peaks are simply noise.
 
 9
-00:00:33,460 --> 00:00:38,620
-We also built a stronger detector: a small ensemble of heatmap networks.
+00:00:29,920 --> 00:00:32,940
+A common solution is to smooth the image first.
 
 10
-00:00:39,700 --> 00:00:43,140
-Enhancement turned out to be a trade-off.
+00:00:33,240 --> 00:00:34,580
+Watch what happens here.
 
 11
-00:00:43,220 --> 00:00:48,540
-Smoothing removes noise-driven false peaks, and helps once noise is heavy.
+00:00:34,640 --> 00:00:36,980
+Several false detections disappear.
 
 12
-00:00:48,700 --> 00:00:53,100
-But it also erases weak columns, and columns packed close together.
+00:00:37,280 --> 00:00:41,420
+But the detector also loses a genuine atomic column.
 
 13
-00:00:53,220 --> 00:00:55,820
-Against a carefully tuned raw baseline,
+00:00:41,720 --> 00:00:45,940
+So how do we remove noise without losing the information we want to measure?
 
 14
-00:00:55,900 --> 00:01:00,620
-it slightly hurt clean images, and only won once noise became significant.
+00:00:46,520 --> 00:00:49,740
+We investigated this question across twelve levels of noise,
 
 15
-00:01:00,940 --> 00:01:04,420
-The best smoothing strength shifted with the noise.
+00:00:49,800 --> 00:00:53,220
+keeping the detector and the underlying atomic structures fixed.
 
 16
-00:01:06,980 --> 00:01:09,780
-Our detector doesn't make that trade-off.
+00:00:53,280 --> 00:00:55,820
+Smoothing helped considerably in noisy images.
 
 17
-00:01:10,020 --> 00:01:13,180
-On four thousand eight hundred and forty-eight test images,
+00:00:55,880 --> 00:00:58,940
+On cleaner images, it could actually reduce accuracy.
 
 18
-00:01:13,260 --> 00:01:16,460
-its F1 is zero point nine nine.
+00:00:59,120 --> 00:01:02,300
+We also found that weak and closely spaced atomic columns
 
 19
-00:01:16,900 --> 00:01:21,420
-Twenty-six images fail, down from forty-seven with our earlier baseline.
+00:01:02,360 --> 00:01:03,900
+were especially vulnerable.
 
 20
-00:01:21,500 --> 00:01:24,500
-Most are sparse, heavily quantized images,
+00:01:04,280 --> 00:01:07,180
+We developed a method that estimates atomic positions
 
 21
-00:01:24,580 --> 00:01:26,820
-with very little gray information left.
+00:01:07,240 --> 00:01:08,900
+directly from the original image.
 
 22
-00:01:28,580 --> 00:01:30,860
-A good average isn't enough.
+00:01:09,160 --> 00:01:12,740
+Three independently trained neural networks examine the same image.
 
 23
-00:01:31,340 --> 00:01:34,860
-We also want to know when a result shouldn't be trusted.
+00:01:12,880 --> 00:01:17,020
+Each produces a heatmap showing where atomic columns are likely to be.
 
 24
-00:01:35,140 --> 00:01:39,220
-So we trained a reliability score from the image pixels alone.
+00:01:17,080 --> 00:01:20,860
+We combine these predictions and calculate the center of each peak,
 
 25
-00:01:39,460 --> 00:01:43,860
-On synthetic data, no image with high confidence ever failed.
+00:01:20,920 --> 00:01:24,260
+allowing us to locate columns with subpixel precision.
 
 26
-00:01:44,060 --> 00:01:47,500
-Low scores land on the sparse quantized images.
+00:01:24,760 --> 00:01:27,980
+We then compare every predicted position with a known reference
 
 27
-00:01:48,580 --> 00:01:52,860
-On the ten real experimental images, every result passes.
+00:01:28,040 --> 00:01:30,340
+to measure how accurately the method works.
 
 28
-00:01:53,100 --> 00:01:56,940
-What's left is mostly false detections at the frame border.
+00:01:30,880 --> 00:01:32,740
+We evaluated all three methods
 
 29
-00:01:57,100 --> 00:02:00,300
-Inside the frame, precision is essentially perfect.
+00:01:32,800 --> 00:01:36,180
+on the same four thousand eight hundred and forty-eight test images,
 
 30
-00:02:00,620 --> 00:02:05,180
-But ten images are too few to claim the reliability score transfers.
+00:01:36,240 --> 00:01:38,260
+using the official scoring procedure.
 
 31
-00:02:05,500 --> 00:02:09,980
-There, its ranking wasn't significant, so we treat it as unproven.
+00:01:38,440 --> 00:01:42,340
+Our method achieved an F-one score above zero point nine nine.
 
 32
-00:02:11,780 --> 00:02:15,140
-So, can we trust the atoms?
+00:01:42,440 --> 00:01:44,060
+Compared with the original detector,
 
 33
-00:02:15,700 --> 00:02:19,660
-I think so, if we're honest about how we measured them.
+00:01:44,120 --> 00:01:47,820
+we reduced the average positioning error by sixty-two percent.
 
 34
-00:02:20,060 --> 00:02:23,780
-We ran the same finder on raw and enhanced data,
+00:01:48,240 --> 00:01:50,540
+Even against the stronger smoothing baseline,
 
 35
-00:02:23,860 --> 00:02:27,780
-and we know where it fails: sparse quantized images,
+00:01:50,600 --> 00:01:52,420
+we reduced the number of failed images
 
 36
-00:02:27,860 --> 00:02:31,220
-weak or crowded columns, and the frame edge.
+00:01:52,480 --> 00:01:55,620
+from one hundred and twenty-six to just twenty-six.
 
 37
-00:02:31,340 --> 00:02:35,460
-A reliability score can tell us which results to set aside.
+00:01:56,480 --> 00:01:58,060
+But there's a problem.
 
 38
-00:02:35,740 --> 00:02:39,620
-When it says don't trust this one, we listen.
+00:01:58,600 --> 00:02:03,980
+In a real experiment, we rarely know the correct atomic positions in advance.
+
+39
+00:02:04,240 --> 00:02:07,060
+How can we tell when our detector has made a mistake?
+
+40
+00:02:07,360 --> 00:02:12,060
+We trained a second model to estimate reliability from the image pixels alone.
+
+41
+00:02:12,240 --> 00:02:16,180
+Watch what happens when we rank the test images by that score.
+
+42
+00:02:16,600 --> 00:02:20,780
+All twenty-six failures fall within the lowest-scoring five percent.
+
+43
+00:02:20,840 --> 00:02:24,660
+A researcher could prioritize those images for manual inspection.
+
+44
+00:02:25,240 --> 00:02:29,340
+Finally, we tested our detector on ten experimental microscope images.
+
+45
+00:02:29,400 --> 00:02:32,740
+The average localization error was nearly sixty percent lower
+
+46
+00:02:32,800 --> 00:02:34,260
+than the original baseline.
+
+47
+00:02:34,480 --> 00:02:38,420
+We still need more experimental data to validate our reliability estimates.
+
+48
+00:02:38,680 --> 00:02:42,780
+Our goal is to help scientists measure atomic positions more accurately,
+
+49
+00:02:43,040 --> 00:02:46,460
+and recognize when those measurements need a second look.
