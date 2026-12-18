@@ -1,0 +1,103 @@
+{
+  "metadata": {
+    "dataset": {
+      "dataset": "ParticleLocSeg",
+      "kind": "ladder",
+      "source": "https://doi.org/10.5281/zenodo.10887716",
+      "license": "CC-BY-4.0",
+      "coordinate_order": "xy = column,row",
+      "coordinate_unit": "pixel",
+      "source_md5": "5ead6d36c9a12de27d9cc72bd96057a6",
+      "experimental_labels": "approximate references",
+      "split_note": "All experimental images test-only. Synthetic variants share base-scene split. Original synthetic test set partitioned into development validation and test; not an official source split.",
+      "n_images": 6000
+    },
+    "split": "test",
+    "matching_tolerance_px": 2.0,
+    "prediction_file": "predictions_ladder_test_v3.csv"
+  },
+  "methods": {
+    "participant": {
+      "all_images": {
+        "n_images": 4848,
+        "tp": 295512,
+        "fp": 2440,
+        "fn": 2256,
+        "precision": 0.991810761464934,
+        "recall": 0.9924236318207463,
+        "f1": 0.9921171019942254,
+        "mean_error_px": 0.2783383442344294
+      },
+      "selective": [
+        {
+          "requested_coverage": 0.25,
+          "coverage": 0.25,
+          "accepted_images": 1212,
+          "total_images": 4848,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 0.25,
+          "minimum_f1": 0.8,
+          "n_images": 1212,
+          "tp": 65876,
+          "fp": 1,
+          "fn": 5,
+          "precision": 0.9999848201952123,
+          "recall": 0.9999241055843111,
+          "f1": 0.9999544619681537,
+          "mean_error_px": 0.17929172744140612
+        },
+        {
+          "requested_coverage": 0.5,
+          "coverage": 0.5,
+          "accepted_images": 2424,
+          "total_images": 4848,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 0.5,
+          "minimum_f1": 0.8,
+          "n_images": 2424,
+          "tp": 139952,
+          "fp": 12,
+          "fn": 25,
+          "precision": 0.9999142636678003,
+          "recall": 0.9998213992298735,
+          "f1": 0.999867829292601,
+          "mean_error_px": 0.20308239415906518
+        },
+        {
+          "requested_coverage": 0.75,
+          "coverage": 0.75,
+          "accepted_images": 3636,
+          "total_images": 4848,
+          "accepted_failure_rate": 0.0,
+          "reliable_yield": 0.75,
+          "minimum_f1": 0.8,
+          "n_images": 3636,
+          "tp": 221045,
+          "fp": 108,
+          "fn": 103,
+          "precision": 0.9995116503054446,
+          "recall": 0.999534248557527,
+          "f1": 0.9995229493037547,
+          "mean_error_px": 0.2266658950129523
+        },
+        {
+          "requested_coverage": 1.0,
+          "coverage": 1.0,
+          "accepted_images": 4848,
+          "total_images": 4848,
+          "accepted_failure_rate": 0.005363036303630363,
+          "reliable_yield": 0.9946369636963697,
+          "minimum_f1": 0.8,
+          "n_images": 4848,
+          "tp": 295512,
+          "fp": 2440,
+          "fn": 2256,
+          "precision": 0.991810761464934,
+          "recall": 0.9924236318207463,
+          "f1": 0.9921171019942254,
+          "mean_error_px": 0.2783383442344294
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# Runtime dependencies for the frozen v3 method, figure scripts and release verification.
+# Tested on Python 3.12.10 (Windows 11), CPU only, 2 threads:
+#   numpy 2.3.5, scipy 1.18.1, scikit-learn 1.9.1, torch 2.15.0+cpu, joblib 1.5.3,
+#   matplotlib 3.11.2, pandas 3.1.1 (data preparation and CSV inspection only), pytest 9.2.0
+#
+# The starter harness alone (src/atoms_challenge) needs only NumPy, SciPy and matplotlib.
+# The heatmap detector needs PyTorch; the reliability model needs scikit-learn + joblib.
+# classical_v3_fallback.py is NumPy/SciPy-only (no PyTorch, scikit-learn or joblib);
+# scripts/verify_results.py without the optional model smoke test needs only NumPy + SciPy.
+numpy>=2.0
+scipy>=1.14
+scikit-learn>=1.5
+joblib>=1.4
+torch>=2.2
+matplotlib>=3.7
+pandas>=2.2
+pytest>=7

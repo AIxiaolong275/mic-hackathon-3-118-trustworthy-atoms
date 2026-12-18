@@ -1,0 +1,11 @@
+image_id,group_id,noise_level,f1_hm,err_hm,fp,fn,score_v5,score_v5_cal,score_v5_oof10,score_v4E,score_v4E_cal,score_v4E_oof10,score_v3,score_hm_peak_ic,E_f1
+particlelocseg-experimental-00000-original,particlelocseg-experimental-00000,original,0.98507,0.18642,2,0,0.99711,0.99867,0.99711,0.97846,0.99635,0.97846,0.96985,0.86353,0.95588
+particlelocseg-experimental-00001-original,particlelocseg-experimental-00001,original,0.98684,0.12479,2,0,0.99471,0.99522,0.99471,0.98066,0.99635,0.98066,0.98026,0.87481,0.96689
+particlelocseg-experimental-00002-original,particlelocseg-experimental-00002,original,0.97561,0.1897,4,0,0.99556,0.9961,0.99556,0.99392,0.99953,0.99392,0.96607,0.87828,0.94545
+particlelocseg-experimental-00003-original,particlelocseg-experimental-00003,original,0.97902,0.14406,3,0,0.99914,0.99943,0.99914,0.98446,0.99853,0.98446,0.96548,0.88727,0.94521
+particlelocseg-experimental-00004-original,particlelocseg-experimental-00004,original,0.96774,0.1198,3,1,0.99636,0.9961,0.99636,0.98904,0.99894,0.98904,0.97996,0.87836,0.96
+particlelocseg-experimental-00005-original,particlelocseg-experimental-00005,original,0.97674,0.10333,3,0,0.99957,0.99943,0.99957,0.99134,0.99953,0.99134,0.95897,0.88688,0.96183
+particlelocseg-experimental-00006-original,particlelocseg-experimental-00006,original,0.98571,0.23392,2,0,0.99414,0.99522,0.99414,0.99047,0.99894,0.99047,0.97361,0.87171,0.96403
+particlelocseg-experimental-00007-original,particlelocseg-experimental-00007,original,0.93243,0.18007,10,0,0.98394,0.98128,0.98394,0.98989,0.99894,0.98989,0.93956,0.82584,0.90066
+particlelocseg-experimental-00008-original,particlelocseg-experimental-00008,original,0.97403,0.17576,3,1,0.99306,0.99452,0.99306,0.99121,0.99953,0.99121,0.96732,0.86028,0.97403
+particlelocseg-experimental-00009-original,particlelocseg-experimental-00009,original,0.97333,0.18543,4,0,0.99534,0.9961,0.99534,0.98292,0.99822,0.98292,0.9809,0.86739,0.93243

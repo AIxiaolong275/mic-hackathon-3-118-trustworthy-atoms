@@ -1,0 +1,9 @@
+# Tested environment: Python 3.12.10 (Windows 11, CPU only, no GPU)
+#   numpy 2.3.5, scipy 1.18.1, scikit-learn 1.9.1, torch 2.15.0+cpu, joblib 1.5.3, pandas 3.1.1
+numpy>=2.0
+scipy>=1.14
+scikit-learn>=1.5
+joblib>=1.4
+torch>=2.2
+# optional: only used to inspect prediction/per-image CSVs, not imported by method.py
+pandas>=2.2

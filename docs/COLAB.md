@@ -1,6 +1,6 @@
 # Google Colab
 
-[Open the starter notebook](https://colab.research.google.com/github/DL4EM/michack3-trustworthy-atoms/blob/main/notebooks/01_getting_started.ipynb) and choose **Runtime → Run all**. Setup installs the code and runs the procedural example. Save a copy in Drive to keep your notebook changes.
+[Open the starter-harness notebook](https://colab.research.google.com/github/AIxiaolong275/mic-hackathon-3-118-trustworthy-atoms/blob/main/notebooks/01_getting_started.ipynb) and choose **Runtime → Run all**. Setup installs this repository and runs the procedural example with the official evaluation harness. Save a copy in Drive to keep your notebook changes. The frozen v3 method and its verification run locally on CPU; see [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
 ## Public data
 

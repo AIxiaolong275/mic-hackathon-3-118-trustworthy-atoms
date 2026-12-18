@@ -38,11 +38,12 @@ def fetch(kind="experimental", raw_dir="data/raw", local_file=None, allow_large=
     if dest.exists():
         return verify(dest, source)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(
-        dir=dest.parent, suffix=".part", delete=False
-    ) as fh:
-        temporary = Path(fh.name)
-        try:
+    # Close the temporary file before verify/replace/unlink: on Windows an open handle blocks
+    # both the rename and the cleanup of the .part file.
+    fh = tempfile.NamedTemporaryFile(dir=dest.parent, suffix=".part", delete=False)
+    temporary = Path(fh.name)
+    try:
+        with fh:
             if local_file is not None:
                 with local_file.open("rb") as src:
                     shutil.copyfileobj(src, fh)
@@ -54,8 +55,8 @@ def fetch(kind="experimental", raw_dir="data/raw", local_file=None, allow_large=
                 with urllib.request.urlopen(request, timeout=90) as response:
                     shutil.copyfileobj(response, fh)
             fh.flush()
-            verify(temporary, source)
-            temporary.replace(dest)
-        finally:
-            temporary.unlink(missing_ok=True)
+        verify(temporary, source)
+        temporary.replace(dest)
+    finally:
+        temporary.unlink(missing_ok=True)
     return dest

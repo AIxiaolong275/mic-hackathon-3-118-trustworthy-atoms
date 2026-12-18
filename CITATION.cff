@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use this code, data or the derived predictions, please cite this repository and the ParticleLocSeg dataset."
+title: "Can we trust the atoms? Reliability-aware atomic-column metrology for enhanced STEM images"
+abstract: >-
+  Frozen workflow for Challenge 1.18 of Microscopy Hackathon 3: a three-model TinyUNet heatmap
+  ensemble with rotation TTA, disk NMS and weighted-centroid decoding locates atomic columns in
+  128x128 STEM images; a 140-feature pixel-only ExtraTrees model with isotonic calibration predicts
+  per-image F1 (image_confidence); and a paired noise-ladder study quantifies when Gaussian
+  enhancement helps or harms. Test (4,848 synthetic images): F1 0.9921, mean matched error 0.278 px,
+  26 failures, 0 failures accepted at <=95% coverage. Ten experimental images: F1 0.9736, 0.166 px.
+type: software
+version: "3.0.0"
+date-released: "2026-12-18"
+license: MIT
+repository-code: "https://github.com/AIxiaolong275/mic-hackathon-3-118-trustworthy-atoms"
+keywords:
+  - atomic-column detection
+  - STEM
+  - STEM image enhancement
+  - localization accuracy
+  - uncertainty quantification
+  - reliability calibration
+  - selective prediction
+  - ParticleLocSeg
+authors:
+  - family-names: Zhou
+    given-names: Peter
+  - family-names: Zhou
+    given-names: Houxi
+  - name: "MoteForge"
+references:
+  - type: article
+    title: "Localization and segmentation of atomic columns in supported nanoparticles for fast scanning transmission electron microscopy"
+    authors:
+      - family-names: Eliasson
+        given-names: Henrik
+      - family-names: Erni
+        given-names: Rolf
+    journal: npj Computational Materials
+    year: 2024
+    doi: 10.1038/s41524-024-01360-0
+  - type: dataset
+    title: "ParticleLocSeg: Model Weights and Data"
+    authors:
+      - family-names: Eliasson
+        given-names: Henrik
+    year: 2024
+    doi: 10.5281/zenodo.10887716
+    license: CC-BY-4.0

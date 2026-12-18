@@ -1,0 +1,151 @@
+1
+00:00:00,460 --> 00:00:04,380
+This is a real atomic-resolution STEM image.
+
+2
+00:00:04,460 --> 00:00:07,660
+Each bright spot should be one atomic column.
+
+3
+00:00:07,860 --> 00:00:11,220
+When an image is noisy, we usually smooth it.
+
+4
+00:00:11,340 --> 00:00:15,460
+But does smoothing actually put the atoms in better positions?
+
+5
+00:00:16,900 --> 00:00:22,460
+To find out, we used synthetic images, where the true positions are known.
+
+6
+00:00:22,740 --> 00:00:27,180
+We ran one fixed atom finder on the raw and smoothed versions,
+
+7
+00:00:27,260 --> 00:00:29,620
+across a ladder of noise levels.
+
+8
+00:00:29,860 --> 00:00:33,260
+Then we ran it on ten real experimental images.
+
+9
+00:00:33,460 --> 00:00:38,620
+We also built a stronger detector: a small ensemble of heatmap networks.
+
+10
+00:00:39,700 --> 00:00:43,140
+Enhancement turned out to be a trade-off.
+
+11
+00:00:43,220 --> 00:00:48,540
+Smoothing removes noise-driven false peaks, and helps once noise is heavy.
+
+12
+00:00:48,700 --> 00:00:53,100
+But it also erases weak columns, and columns packed close together.
+
+13
+00:00:53,220 --> 00:00:55,820
+Against a carefully tuned raw baseline,
+
+14
+00:00:55,900 --> 00:01:00,620
+it slightly hurt clean images, and only won once noise became significant.
+
+15
+00:01:00,940 --> 00:01:04,420
+The best smoothing strength shifted with the noise.
+
+16
+00:01:06,980 --> 00:01:09,780
+Our detector doesn't make that trade-off.
+
+17
+00:01:10,020 --> 00:01:13,180
+On four thousand eight hundred and forty-eight test images,
+
+18
+00:01:13,260 --> 00:01:16,460
+its F1 is zero point nine nine.
+
+19
+00:01:16,900 --> 00:01:21,420
+Twenty-six images fail, down from forty-seven with our earlier baseline.
+
+20
+00:01:21,500 --> 00:01:24,500
+Most are sparse, heavily quantized images,
+
+21
+00:01:24,580 --> 00:01:26,820
+with very little gray information left.
+
+22
+00:01:28,580 --> 00:01:30,860
+A good average isn't enough.
+
+23
+00:01:31,340 --> 00:01:34,860
+We also want to know when a result shouldn't be trusted.
+
+24
+00:01:35,140 --> 00:01:39,220
+So we trained a reliability score from the image pixels alone.
+
+25
+00:01:39,460 --> 00:01:43,860
+On synthetic data, no image with high confidence ever failed.
+
+26
+00:01:44,060 --> 00:01:47,500
+Low scores land on the sparse quantized images.
+
+27
+00:01:48,580 --> 00:01:52,860
+On the ten real experimental images, every result passes.
+
+28
+00:01:53,100 --> 00:01:56,940
+What's left is mostly false detections at the frame border.
+
+29
+00:01:57,100 --> 00:02:00,300
+Inside the frame, precision is essentially perfect.
+
+30
+00:02:00,620 --> 00:02:05,180
+But ten images are too few to claim the reliability score transfers.
+
+31
+00:02:05,500 --> 00:02:09,980
+There, its ranking wasn't significant, so we treat it as unproven.
+
+32
+00:02:11,780 --> 00:02:15,140
+So, can we trust the atoms?
+
+33
+00:02:15,700 --> 00:02:19,660
+I think so, if we're honest about how we measured them.
+
+34
+00:02:20,060 --> 00:02:23,780
+We ran the same finder on raw and enhanced data,
+
+35
+00:02:23,860 --> 00:02:27,780
+and we know where it fails: sparse quantized images,
+
+36
+00:02:27,860 --> 00:02:31,220
+weak or crowded columns, and the frame edge.
+
+37
+00:02:31,340 --> 00:02:35,460
+A reliability score can tell us which results to set aside.
+
+38
+00:02:35,740 --> 00:02:39,620
+When it says don't trust this one, we listen.

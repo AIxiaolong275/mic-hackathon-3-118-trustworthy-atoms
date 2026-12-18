@@ -1,0 +1,43 @@
+{
+ "predictions": [
+  {
+   "name": "ladder_test_4848",
+   "path": "submission_outputs_v3/predictions_ladder_test_v3.csv",
+   "n_rows": 297952,
+   "n_images": 4848,
+   "manifest_images": 4848,
+   "missing_ids": 0,
+   "unknown_ids": 0,
+   "image_confidence_min": 0.396115,
+   "image_confidence_max": 0.999949,
+   "image_confidence_all_finite": true,
+   "image_confidence_identical_per_image": true,
+   "n_empty_rows": 0,
+   "same_xy_conf_as_frozen": true,
+   "errors": [],
+   "passed": true,
+   "md5": "63a26a941a3585a95b0cc5fdf73258fe"
+  },
+  {
+   "name": "experimental_10",
+   "path": "submission_outputs_v3/predictions_experimental_v3.csv",
+   "n_rows": 736,
+   "n_images": 10,
+   "manifest_images": 10,
+   "missing_ids": 0,
+   "unknown_ids": 0,
+   "image_confidence_min": 0.981278,
+   "image_confidence_max": 0.999426,
+   "image_confidence_all_finite": true,
+   "image_confidence_identical_per_image": true,
+   "n_empty_rows": 0,
+   "same_xy_conf_as_frozen": true,
+   "errors": [],
+   "passed": true,
+   "md5": "c0b6af2d0dbb60b46c609aa62ce409a0"
+  }
+ ],
+ "reliability_test": "reliability_test_v3.csv",
+ "reliability_source": "submission_outputs_v3/reliability_test_v3.csv",
+ "all_passed": true
+}
